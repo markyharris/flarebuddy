@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlareBuddy — Hear Your Height in the Flare</title>
+<meta name="description" content="FlareBuddy is a self-contained, clamp-on LiDAR that speaks your height over the runway into your headset over Bluetooth. Under $100 in parts. Free to build.">
+<style>
+  :root{
+    --bg:#0d1115; --panel:#151b21; --panel2:#1a222a; --line:#26313b;
+    --text:#eef2f4; --muted:#a7b3bc; --green:#40ff6e; --green-dim:#1d7a3c;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--text);
+       font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       line-height:1.55;}
+  a{color:var(--green);}
+  .wrap{max-width:1020px; margin:0 auto; padding:0 20px;}
+  header{position:sticky; top:0; background:rgba(13,17,21,.92);
+         border-bottom:1px solid var(--line); z-index:10;}
+  .nav{display:flex; align-items:center; gap:22px; padding:14px 0; flex-wrap:wrap;}
+  .brand{font-weight:800; letter-spacing:.14em; font-size:18px; color:var(--text);
+         text-decoration:none;}
+  .brand .dot{color:var(--green);}
+  .nav nav{display:flex; gap:18px; flex-wrap:wrap; margin-left:auto;}
+  .nav nav a{color:var(--muted); text-decoration:none; font-size:15px;}
+  .nav nav a:hover{color:var(--text);}
+  .btn{display:inline-block; background:var(--green); color:#06130a; font-weight:700;
+       padding:12px 22px; border-radius:8px; text-decoration:none; font-size:16px;}
+  .btn.ghost{background:transparent; color:var(--text); border:1px solid var(--line);}
+  .btn.small{padding:8px 16px; font-size:14px;}
+  .hero{padding:64px 0 30px;}
+  .kicker{color:var(--green); font-weight:700; letter-spacing:.22em; font-size:13px;
+          text-transform:uppercase;}
+  h1{font-size:52px; line-height:1.05; font-weight:800; margin:14px 0 18px;}
+  .hero p.lede{font-size:21px; color:var(--muted); max-width:640px;}
+  .hero .cta{margin:26px 0 34px; display:flex; gap:14px; flex-wrap:wrap;}
+  .hero img{width:100%; border-radius:14px; border:1px solid var(--line); display:block;}
+  .caption{color:var(--muted); font-size:14px; margin-top:10px;}
+  section{padding:52px 0 8px;}
+  h2{font-size:32px; font-weight:800; margin-bottom:8px;}
+  h2 .bar{display:block; width:64px; height:5px; background:var(--green);
+          border-radius:3px; margin-top:12px;}
+  .sub{color:var(--muted); font-size:18px; max-width:700px;}
+  .ladder{font-size:30px; font-weight:800; letter-spacing:.02em; line-height:1.5;
+          margin:26px 0 6px;}
+  .ladder .dim{color:var(--muted);}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+         gap:16px; margin-top:26px;}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:12px;
+        padding:22px;}
+  .card h3{font-size:19px; margin-bottom:8px;}
+  .card p{color:var(--muted); font-size:16px;}
+  .photos{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+          gap:16px; margin-top:26px;}
+  .photos figure{background:var(--panel); border:1px solid var(--line);
+                 border-radius:12px; overflow:hidden;}
+  .photos img{width:100%; display:block;}
+  .photos figcaption{color:var(--muted); font-size:14px; padding:12px 14px;}
+  ul.specs{list-style:none; margin-top:22px;}
+  ul.specs li{padding:11px 0 11px 30px; border-bottom:1px solid var(--line);
+              position:relative; font-size:17px;}
+  ul.specs li::before{content:""; position:absolute; left:2px; top:19px;
+                      width:11px; height:11px; background:var(--green); border-radius:2px;}
+  table.parts{width:100%; border-collapse:collapse; margin-top:22px; font-size:16px;}
+  table.parts th, table.parts td{text-align:left; padding:12px 10px;
+              border-bottom:1px solid var(--line); vertical-align:top;}
+  table.parts th{color:var(--muted); font-weight:600;}
+  table.parts td.price{white-space:nowrap; color:var(--green); font-weight:700;}
+  .total{background:var(--panel2); border:1px solid var(--line); border-radius:12px;
+         padding:20px 22px; margin-top:20px; font-size:18px;}
+  .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+         gap:16px; margin-top:26px;}
+  .step{background:var(--panel); border:1px solid var(--line); border-radius:12px;
+        padding:22px;}
+  .step .n{font-size:30px; font-weight:800; color:var(--green);}
+  .step h3{font-size:19px; margin:6px 0 8px;}
+  .step p{color:var(--muted); font-size:16px;}
+  .faq{margin-top:10px;}
+  .faq h3{font-size:18px; margin:22px 0 6px;}
+  .faq p{color:var(--muted); font-size:16px; max-width:760px;}
+  footer{border-top:1px solid var(--line); margin-top:64px; padding:30px 0 46px;
+         color:var(--muted); font-size:15px;}
+  footer p{margin-bottom:10px; max-width:760px;}
+  @media (max-width:640px){ h1{font-size:38px;} .ladder{font-size:23px;}
+    .hero{padding-top:40px;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="dot">●</span> FLAREBUDDY</a>
+    <nav>
+      <a href="#does">What it does</a>
+      <a href="#photos">Photos</a>
+      <a href="#need">What you need</a>
+      <a href="#build">Build one</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap" id="top">
+
+  <div class="hero">
+    <div class="kicker">A talking height caller for experimental airplanes</div>
+    <h1>Hear your height<br>in the flare.</h1>
+    <p class="lede">FlareBuddy is a small, self-contained LiDAR that clamps to
+      your gear leg, looks straight down, and speaks your height over the
+      runway into your headset over Bluetooth — so your eyes stay outside,
+      where they belong.</p>
+    <div class="cta">
+      <a class="btn" href="#build">Build one — it's free</a>
+      <a class="btn ghost" href="#does">See how it works</a>
+    </div>
+    <img src="hardware/box_screen.jpg" alt="The FlareBuddy display showing a live height reading">
+    <p class="caption">The unit itself: a LiDAR, a small computer and a battery
+      in a 3D-printed case. The whole thing costs under $100 in parts.</p>
+  </div>
+
+  <section id="does">
+    <h2>What it does<span class="bar"></span></h2>
+    <p class="sub">Cross the fence and FlareBuddy starts calling. The numbers
+      are the height of your wheels — not the box — because you tell it how
+      high it's mounted, once, on the ground.</p>
+    <div class="ladder">“Twenty… <span class="dim">ten… eight… six… five…
+      four… three… two…</span> one.”</div>
+    <div class="cards">
+      <div class="card">
+        <h3>LiDAR eyes, looking down</h3>
+        <p>A Benewake TFmini Plus measures the distance to the ground many
+          times a second — accurate to about 2 inches at flare heights,
+          in daylight or dark.</p>
+      </div>
+      <div class="card">
+        <h3>Speaks over Bluetooth</h3>
+        <p>The callouts stream as ordinary Bluetooth audio (A2DP) to a
+          headset dongle or an audio-panel input — the same way you'd
+          listen to music. Volume is set on the unit.</p>
+      </div>
+      <div class="card">
+        <h3>Nothing to install</h3>
+        <p>No wires into the airplane, no panel work, nothing permanent.
+          It runs on its own rechargeable battery and clamps to a standard
+          camera strut mount.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="photos">
+    <h2>Photos<span class="bar"></span></h2>
+    <div class="photos">
+      <figure>
+        <img src="hardware/box_front.jpg" alt="Front of the FlareBuddy case — the sensor face">
+        <figcaption>The business end: the LiDAR looks out of the sensor
+          face. The power switch sits on top.</figcaption>
+      </figure>
+      <figure>
+        <img src="hardware/box_screen.jpg" alt="FlareBuddy display with a live height reading">
+        <figcaption>The display side — big height digits, the connected
+          device's name, volume, offset and battery voltage.</figcaption>
+      </figure>
+      <figure>
+        <img src="hardware/render_box.png" alt="Render of the FlareBuddy case">
+        <figcaption>The printed case (about 3¼ × 1¾ × 1¾ in). Print files
+          are free, as STL and as editable STEP solids.</figcaption>
+      </figure>
+      <figure>
+        <img src="hardware/render_fork.png" alt="Render of the GoPro-pattern fork">
+        <figcaption>The fork mates to any GoPro-pattern camera mount —
+          a cushioned strut mount works well.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="case">
+    <h2>What's in the case<span class="bar"></span></h2>
+    <ul class="specs">
+      <li>TFmini Plus LiDAR, looking straight down</li>
+      <li>Spoken height callouts over Bluetooth (A2DP)</li>
+      <li>Auto-zero wheel offset — set it on the gear in seconds</li>
+      <li>2000 mAh LiPo battery, USB-C charging</li>
+      <li>3D-printed ABS case — print files free</li>
+      <li>About $85 in electronics; the whole unit under $100</li>
+      <li>Firmware and build docs free on GitHub</li>
+    </ul>
+  </section>
+
+  <section id="need">
+    <h2>What you need<span class="bar"></span></h2>
+    <p class="sub">Five parts, all off the shelf. The case is 3D printed —
+      yours, or a friend's printer.</p>
+    <table class="parts">
+      <tr><th>Part</th><th>What it is</th><th>About</th></tr>
+      <tr>
+        <td><a href="https://lilygo.cc/products/t-display?bg_ref=7LJo9u5wwo&amp;variant=42159376433333">LilyGo TTGO T-Display, 16 MB</a></td>
+        <td>The brain — a classic ESP32 with a small color display and two
+          buttons. It must be the classic-ESP32 version (its Bluetooth is
+          what carries the voice); the look-alike S3 version will not work.</td>
+        <td class="price">$9</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.getfpv.com/benewake-tfmini-plus-ip65-lidar.html">Benewake TFmini Plus LiDAR</a></td>
+        <td>The eyes — measures 4 inches to 40 feet, weather-sealed (IP65).</td>
+        <td class="price">$52</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.amazon.com/dp/B0F37YXH7W">LiPo battery, 3.7 V 2000 mAh</a></td>
+        <td>A single-cell pouch pack with the small JST 1.25 plug already
+          fitted — the board's socket is the little one, not the common 2.0.</td>
+        <td class="price">$12</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.robotshop.com/products/pololu-5v-step-up-voltage-regulator-u1v11f5">5 V boost regulator (Pololu U1V11F5)</a></td>
+        <td>Gives the LiDAR its own steady 5 V, whatever the battery is doing.</td>
+        <td class="price">$9</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.newark.com/alcoswitch-te-connectivity/prasa1-16f-bb000/switch-rocker-spst-16a-250v-black/dp/89C8962?CMP=AFC-ECIA">Mini rocker switch, SPST</a></td>
+        <td>The power switch on top of the case — standard mini-rocker size.</td>
+        <td class="price">$2.50</td>
+      </tr>
+    </table>
+    <div class="total"><strong>About $85 in electronics.</strong> Add a few
+      dollars of filament and screws and the unit lands <strong>under
+      $100</strong>. The cushioned strut mount is separate (about $99 new) —
+      any GoPro-pattern mount works. Prices as of November 2026.</div>
+  </section>
+
+  <section id="build">
+    <h2>Build one<span class="bar"></span></h2>
+    <p class="sub">Everything is published, free: the firmware, the
+      step-by-step build guide, and the case files. If you can solder two
+      wires and print (or have printed) a small case, you can build a
+      FlareBuddy.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <h3>Print the case</h3>
+        <p>Five small parts in ABS or PETG. STL files to print as-is, STEP
+          files if you'd rather change the design first.</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3>Wire it up</h3>
+        <p>Five parts, a handful of solder joints. The guide walks through
+          it with the polarity checks that matter — meter the battery plug
+          before the first plug-in.</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3>Flash and fly</h3>
+        <p>Load the firmware from a computer, pair it to your headset
+          dongle, clamp it on, press ZERO on the gear — and go fly it.</p>
+      </div>
+    </div>
+    <div class="cta" style="margin-top:26px; display:flex; gap:14px; flex-wrap:wrap;">
+      <a class="btn" href="https://github.com/markyharris/flarebuddy">Get the free files on GitHub</a>
+    </div>
+    <p class="caption">On GitHub you'll find the README (what it is), the
+      HOWTO (the full build, step by step) and the hardware folder (case
+      files and renders).</p>
+  </section>
+
+  <section id="faq">
+    <h2>Questions<span class="bar"></span></h2>
+    <div class="faq">
+      <h3>Is it certified?</h3>
+      <p>No. FlareBuddy is an experimental, information-only helper — a
+        second set of ears, never a substitute for your own judgment and
+        technique.</p>
+      <h3>Will it work with my headset?</h3>
+      <p>It talks to anything that accepts Bluetooth audio (A2DP): a
+        panel dongle, a headset with Bluetooth audio input, or a small
+        Bluetooth receiver plugged into an aux jack. On the designer's
+        AirCam it feeds a Scosche dongle into the audio panel.</p>
+      <h3>What airplane does it fit?</h3>
+      <p>Anything with a spot — a gear leg, a strut — where it can clamp
+        on and see straight down. It was designed on an AirCam, a
+        taildragger; the wheel offset adjusts from 0 to 4 feet, and the
+        display can flip for mounting either way up.</p>
+      <h3>How does it know the wheel height?</h3>
+      <p>Park on the gear, open the settings, choose ZERO. It measures
+        its own height over the ground and remembers it — from then on,
+        every callout is your wheels' height. Re-run ZERO any time you
+        remount it.</p>
+      <h3>How do I know the audio is really connected before takeoff?</h3>
+      <p>The display shows the connected device's name, a speaker icon
+        appears when the audio link is live, and the unit plays six
+        double beeps through your headset once the link is steady. No
+        beeps, no guessing.</p>
+      <h3>Can I buy one ready-made?</h3>
+      <p>No — and that's deliberate. FlareBuddy is published free for
+        anyone to build, under a license that doesn't allow selling it.
+        If you don't want to build one, the parts list above and a
+        friend with a printer will get you there for under $100.</p>
+      <h3>How is it charged?</h3>
+      <p>Over USB-C, with the power switch on. The board's charger
+        finishes at 4.2 V on its own — leaving it plugged in won't
+        overcharge it. A full charge from empty takes about 4–5 hours.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>FlareBuddy</strong> is an experimental aviation aid, for
+      information only. It is not a certified instrument and must never
+      be your sole reference for altitude or landing decisions.</p>
+    <p>Designed and built by Mark Harris. Firmware, build guide and case
+      files are published under a Modified MIT license — free to use,
+      copy, modify and distribute; the software may not be sold or
+      distributed for sale without the author's express permission.
+      Contact: <a href="http://www.livesectional.com/contact/">livesectional.com/contact</a></p>
+    <p>Project files: <a href="https://github.com/markyharris/flarebuddy">github.com/markyharris/flarebuddy</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
