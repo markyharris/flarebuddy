@@ -185,11 +185,17 @@ has been settled, aim the sensor at an angle approximating straight
 down relative to the normal angle of attack (AOA) on short approach.
 In a tailwheel airplane, for instance, with the plane settled on the
 ground on all three tires, aim the sensor straight down — that will
-be very close to the proper angle. Then measure the distance from the
-floor to the lens of the sensor and enter it in the menu (hold both
-buttons for 2 seconds) under the **WHEEL OFFSET** item, choosing the
-value closest to your measurement. That gives an accurate height of
-the tires above the ground for the audible callouts.
+be very close to the proper angle. Then set the **WHEEL OFFSET** so
+the callouts give the height of the tires above the ground, not the
+sensor. With the unit mounted and the airplane resting on its gear,
+hold both buttons for 2 seconds to open the menu and choose
+**WHEEL OFFSET** — the screen opens on **ZERO**. Choose it (VOL+)
+and the unit measures the sensor's height itself over about
+2 seconds and sets the offset to the nearest 0.5 ft, showing the
+value it set. You can still do it by hand — measure the distance
+from the floor to the lens of the sensor and pick the closest
+value; VOL− steps from ZERO into the manual values. Re-run ZERO
+any time the unit is remounted.
 
 Finally, test-fly to verify proper operation. The last callout before
 you feel the tires touch should be 'One'. If you don't hear 'One'
