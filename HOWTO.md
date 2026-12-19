@@ -83,7 +83,7 @@ level shifting, no driver board.
 | Next to black (sensor TX) | GPIO 26 |
 | Black end (GND) | Board GND |
 
-Wire *colours* vary between harnesses (the reference unit's middle
+Wire *colors* vary between harnesses (the reference unit's middle
 wires are white and green, not the datasheet's white and blue) — go by
 **position in the connector**, red end and black end, as above.
 
@@ -220,14 +220,14 @@ bench and backup sensor. Fly the LiDAR.
 3. Walk the unit (or a target board) down from past 40 ft: expect
    **40, 35, 30, 25, 20, 19, 18…** each called as you descend through
    its number. Back up and it counts up again.
-4. Three behaviours that are the design working, not faults:
+4. Three behaviors that are the design working, not faults:
    - After a fast move to a new height there's a **~¾ second pause**
      before it's announced — the plausibility gate confirming the step
      was real (see the README).
    - On USB power the bottom line reads **USB POWER** instead of the
      battery voltage.
    - Left untouched on USB for 5 minutes, the screen blanks to a
-     single centred **CHARGING** — the idle charging display. Any
+     single centered **CHARGING** — the idle charging display. Any
      button press brings the normal screen straight back.
 5. Range expectations: rock-solid readings to ~37 ft were measured on
    the prototype (through the lens film). The sensor is rated to
@@ -287,10 +287,10 @@ bench and backup sensor. Fly the LiDAR.
 | No callouts above ~19 ft on the ultrasonic | Expected — that's its ceiling. The TFmini is the flight sensor. |
 | Wild height announced once, then quiet | A bad reflection got through for a moment; the plausibility gate and watchdog handle it. Repeated wild readings = check for a dirty lens or something in the sensor's view. |
 | Screen upside down | SETTINGS → DISPLAY → FLIPPED. |
-| Bottom line reads USB POWER and never shows a voltage | It's on USB power — by design. On battery the line shows the measured voltage, colour-banded (green ≥3.75 V, yellow to 3.55 V, red below): a warning gauge, not a fuel gauge. |
+| Bottom line reads USB POWER and never shows a voltage | It's on USB power — by design. On battery the line shows the measured voltage, color-banded (green ≥3.75 V, yellow to 3.55 V, red below): a warning gauge, not a fuel gauge. |
 | Screen shows only CHARGING | It's been sitting untouched on USB for 5 minutes — the idle charging display. Press any button. |
 | Screen reads CHARGING for hours — is it overcharging? | No. The TP4054 charger terminates at 4.2 V, and CHARGING is only the idle-on-USB display — it reads the same whether the pack is half-full or full (see section 2). |
-| Picked a device in BT DEVICE, but it connects to a different one (or the picked one sits flashing, never contacted) | Firmware older than v28: the Bluetooth library paged the *last successfully connected* device's address whatever you picked — update to v28, which saves the picked device's address. On v28, also make sure the target is in pairing mode when you pick it, and re-pick it here if it was paired with a phone in between. |
+| Picked a device in BT DEVICE, but it connects to a different one (or the picked one sits flashing, never contacted) | Firmware older than v28: the Bluetooth library paged the *last successfully connected* device's address whatever you picked — update to the current firmware (v33), which saves the picked device's address. On current firmware, also make sure the target is in pairing mode when you pick it, and re-pick it here if it was paired with a phone in between. |
 | Sketch too big / upload fails at link | Partition scheme isn't Huge APP, or the ESP32 core is 4.0.0 on a spaced Windows path. |
 
 ## 9. Voice clips

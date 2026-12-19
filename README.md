@@ -51,7 +51,7 @@ with a deliberate pause between the 5-foot steps.
   audio path — unit, receiver, headset — is proven before you roll.
   (Volume steps answer with a single beep.)
 - **Battery gauge** on screen — it shows the measured voltage,
-  colour-banded (green / yellow / red), not a made-up percentage. On
+  color-banded (green / yellow / red), not a made-up percentage. On
   USB power it says USB POWER instead, and left untouched on USB for
   5 minutes the screen blanks to a single CHARGING until you pick it
   up again. Charging itself is the board's TP4054 charger's job —
@@ -92,7 +92,7 @@ Known honest limits:
   on the bench *through its protective lens film*; the Full Range
   ladder arms at 50 ft, but returns past the rated range are gravy,
   not a promise. The first callout you actually hear may be 40 — or 35.
-- The battery gauge reads the measured voltage (colour bands: green
+- The battery gauge reads the measured voltage (color bands: green
   ≥3.75 V, yellow 3.55–3.74 V, red below 3.55 V): honest as a
   low-battery warning, not a precision instrument.
 

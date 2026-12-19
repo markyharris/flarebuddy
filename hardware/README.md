@@ -63,7 +63,7 @@ The electronics that go in the case. (The printed parts are the files
 in the table above.)
 
 1. **Controller — LilyGo TTGO T-Display, 16 MB — ~$9.** The brain: classic
-   ESP32 with a 1.14″ colour display and two front buttons. It *must*
+   ESP32 with a 1.14″ color display and two front buttons. It *must*
    be the classic-ESP32 board — its Bluetooth Classic A2DP is what
    streams the spoken callouts, and the 16 MB flash is needed for the
    firmware's partition scheme. The T-Display-S3 looks similar and
@@ -157,7 +157,8 @@ it to the harness just discussed.
 Test the unit by plugging the USB back in and giving the display a
 moment to light up. It should show 'USB POWER' at the bottom. Then
 disconnect the USB and turn the switch on — now running on battery
-power — and the display will show 'BAT: XX%'.
+power — and the display will show 'BAT: x.xxV' — the measured pack
+voltage, color-banded green/yellow/red, not a percentage.
 
 _**Important — charging:** USB will power up the micro-controller
 with the power switch OFF, but **the battery only charges with the
@@ -168,10 +169,14 @@ At this point the software should already be set up, but if it isn't,
 hold both push buttons for 2 seconds and the menu will be displayed.
 The Bluetooth setting scans for available targets and displays what
 it finds. Select the one you want; after a moment the unit returns to
-the main screen showing 'Searching'. Once the desired BT device has
-been found it will show 'Connected'. Audio takes a few more seconds to
-be established, and is shown by the speaker icon appearing on the
-display — wait for the icon, not just the Connected message.
+the main screen showing SEARCHING. Once the desired BT device has
+been found, the screen shows that device's name in large text
+(CONNECTED only when there is no name to show). Audio takes a few
+more seconds to be established: the speaker icon appears at the
+top right, beside the FLAREBUDDY title, and once the audio has
+been steady about 1.5 seconds the unit plays six double beeps
+through the device — wait for the icon and the beeps, not just
+the device name.
 
 Test the audio on the selected device, using a target to check the
 callouts at different distances. The left and right push buttons act
