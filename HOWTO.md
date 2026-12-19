@@ -97,7 +97,7 @@ You need the Arduino IDE 2.x on a computer.
      Library Manager search doesn't find it.
    - **Adafruit GFX Library** and **Adafruit ST7735 and ST7789
      Library** — from Library Manager.
-5. Put `height_caller_v28.ino` and `voice_clips.h` in the **same
+5. Put `height_caller_v33.ino` and `voice_clips.h` in the **same
    sketch folder** (the folder must be named after the sketch for the
    IDE; one standing folder reused for every version keeps the IDE's
    remembered board/port/partition settings).
@@ -139,13 +139,19 @@ UPRIGHT / FLIPPED.)*
   time you switch. If you pair the target with a phone in between,
   just pick it here again.
 - **WHEEL OFFSET** — the sensor's height above the ground with the
-  airplane parked on its gear. The picker shows the value big: VOL−
-  steps 0.0–4.0 ft in 0.5 ft steps, VOL+ sets it. The offset is
-  subtracted from every sensor reading, so callouts report *wheel*
-  height, not sensor height. Use **0.0 for bench testing**; set the
-  real value at install (section 6). If a mount puts the sensor more
-  than 4.0 ft above the ground, the firmware can't fully compensate —
-  mount lower, or the range needs a firmware change.
+  airplane parked on its gear. The screen opens on **ZERO**: with
+  the unit mounted and the airplane sitting on its gear, choose it
+  (VOL+) and the unit measures the sensor's height itself over
+  about 2 s and sets the offset (to the nearest 0.5 ft) — the
+  screen confirms the value it set. VOL− instead steps from ZERO
+  into the manual values, 0.0–4.0 ft in 0.5 ft steps, and VOL+
+  sets the one showing. The offset is subtracted from every sensor
+  reading, so callouts report *wheel* height, not sensor height.
+  For bench testing set **0.0** manually (ZERO on the bench would
+  faithfully measure your bench); set the real value at install
+  (section 6). If a mount puts the sensor more than 4.0 ft above
+  the ground, the firmware can't fully compensate — mount lower,
+  or the range needs a firmware change.
 - **SENSOR** — TFMINI for flight. (ULTRASONIC only if the AJ-SR04M is
   wired up.) Both sensors land on the same two pins, GPIO 25/26,
   which is what makes a software swap possible — but they are very
@@ -190,10 +196,15 @@ bench and backup sensor. Fly the LiDAR.
 ## 5. Bench test
 
 1. Sensor = TFMINI, offset = 0.0, ladder = FULL.
-2. Connect the earbuds and confirm the speaker icon appears on the BT
-   line — that icon means audio is *actually flowing*, which can lag
-   "BT: CONNECTED" by a few seconds. The current height is announced
-   once when audio goes live.
+2. Connect the earbuds and confirm the connection two ways. The
+   device line names the connected device in large text (SEARCHING
+   or CONNECTED when there is no name to show), and the speaker
+   icon at the top right, beside the FLAREBUDDY title, means audio
+   is *actually flowing* — which can lag the connection by a few
+   seconds. About 1.5 s after the audio comes up you should hear
+   **six double beeps** — the proof signal that the whole audio
+   path works — and the current height is announced once when
+   audio goes live.
 3. Walk the unit (or a target board) down from past 40 ft: expect
    **40, 35, 30, 25, 20, 19, 18…** each called as you descend through
    its number. Back up and it counts up again.
@@ -225,10 +236,13 @@ bench and backup sensor. Fly the LiDAR.
    real height.
 3. **Safety lanyard**, always. Check door swing and gear clearance at
    the strut root.
-4. Measure the parked sensor-to-ground distance and set it as the
-   **WHEEL OFFSET**. If your installation puts the sensor more than
-   4 ft up parked, the offset list tops out at 4.0 — extend
-   `OFFSET_VALUES` in the sketch and rebuild.
+4. Set the **WHEEL OFFSET**: either measure the parked
+   sensor-to-ground distance and pick the value, or — with the
+   unit mounted and the airplane on its gear — choose **ZERO** in
+   the WHEEL OFFSET screen and let the unit measure it itself,
+   then check the value it reports. If your installation puts the
+   sensor more than 4 ft up parked, the offset list tops out at
+   4.0 — extend `OFFSET_VALUES` in the sketch and rebuild.
 5. First flight: calm day, a runway you know, and treat the callouts
    as a second opinion while you learn how its numbers feel against
    your own picture.
@@ -257,7 +271,7 @@ bench and backup sensor. Fly the LiDAR.
 |---|---|
 | No COM port at all | Charge-only USB cable, or the USB-serial driver isn't installed. |
 | Earbuds won't pair | They aren't in pairing mode — for Galaxy Buds Pro, buds in case, close, reopen. |
-| "BT: CONNECTED" but no callouts | Audio isn't flowing yet (watch for the speaker icon), or you're above the ladder's zone / outside sensor range. |
+| Shows the device name (or CONNECTED) but no callouts | Audio isn't flowing yet — watch for the speaker icon at the top right and listen for the six double beeps — or you're above the ladder's zone / outside sensor range. |
 | No callouts above ~19 ft on the ultrasonic | Expected — that's its ceiling. The TFmini is the flight sensor. |
 | Wild height announced once, then quiet | A bad reflection got through for a moment; the plausibility gate and watchdog handle it. Repeated wild readings = check for a dirty lens or something in the sensor's view. |
 | Screen upside down | SETTINGS → DISPLAY → FLIPPED. |

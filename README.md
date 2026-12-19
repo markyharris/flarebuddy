@@ -38,10 +38,18 @@ with a deliberate pause between the 5-foot steps.
 - **Median-filtered sensor** readings, with a signal-strength gate on
   the LiDAR.
 - **On-device settings menu** (hold both buttons 2 s) — Bluetooth
-  device, wheel offset (0.0–4.0 ft in 0.5 ft steps, so callouts read
-  *wheel* height, not sensor height), sensor select, display flip for
-  upside-down mounting, ladder select. Everything persists across
-  power cycles.
+  device, wheel offset (0.0–4.0 ft in 0.5 ft steps, or ZERO — an
+  auto-zero that measures the parked sensor height itself — so
+  callouts read *wheel* height, not sensor height), sensor select,
+  display flip for upside-down mounting, ladder select. Everything
+  persists across power cycles.
+- **Preflight audio proof** — the main screen's device line names
+  the connected device in large text (SEARCHING / CONNECTED when
+  there is no name to show), a speaker icon beside the title lights
+  when audio is actually flowing, and about 1.5 s after the audio
+  comes up the unit plays six double beeps: hear them and the whole
+  audio path — unit, receiver, headset — is proven before you roll.
+  (Volume steps answer with a single beep.)
 - **Battery gauge** on screen — it shows the measured voltage,
   colour-banded (green / yellow / red), not a made-up percentage. On
   USB power it says USB POWER instead, and left untouched on USB for
@@ -66,10 +74,13 @@ install notes are in **[HOWTO.md](HOWTO.md)**.
 
 ## Status
 
-Bench-complete and bench-verified at firmware **v28** (the sketch's
-header comment carries the full version history, v1–v28; the bench
-record is in [BENCH_LOG.md](BENCH_LOG.md)). The prototype is built and
-printed; first flight test is pending the strut mount's arrival.
+Installed in the AirCam at firmware **v33** (the sketch's header
+comment carries the full version history, v1–v33; the bench record
+is in [BENCH_LOG.md](BENCH_LOG.md)). The first flight (Dec 19, 2026)
+exposed a Bluetooth audio failure — connected on the ground, silent
+in flight — and v29–v33 grew out of it: the connection proof beeps,
+the device-name display, and the offset auto-zero, all bench-verified
+the same day. A reflight is pending.
 
 Known honest limits:
 
@@ -104,10 +115,10 @@ weekend, build one of these.
 
 ## Repository layout
 
-- `firmware/height_caller_v28.ino` — the current sketch (Arduino /
+- `firmware/height_caller_v33.ino` — the current sketch (Arduino /
   ESP32 core 3.3.x, **Huge APP** partition scheme — see the HOWTO).
-  `height_caller_v21.ino` remains alongside it as the version the
-  repo first shipped.
+  Earlier versions remain alongside it, back to
+  `height_caller_v21.ino`, the version the repo first shipped.
 - `firmware/voice_clips.h` — the spoken callouts as PCM arrays.
   Generated, do not edit by hand.
 - `voice/make_clips_v20.py` — regenerates `voice_clips.h` from the
