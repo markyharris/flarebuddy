@@ -59,6 +59,18 @@ Regulator Vo ────────────────── sensor red w
   switch disconnects the battery from the charger too.
 - Expect ≈5.26 V measured at Vo; the sensor's window is 4.5–5.5 V.
 
+**Charging, honestly.** The board's TP4054 charger IC does the
+work: it charges at up to 500 mA and terminates at 4.2 V, so the
+pack cannot be overcharged by leaving it plugged in. A full charge
+from empty takes roughly 4–5 hours for the 2000 mAh pack. Two
+caveats: the firmware cannot tell *charging* from *fully charged* —
+the CHARGING screen only means "on USB and untouched for
+5 minutes", inferred from the battery voltage, which sits at
+~4.2 V the whole time the unit is plugged in — and the charger's
+own status LED is on the board, inside the case, where you can't
+see it. To check for full: unplug and read the BAT line — a freshly
+charged pack shows about 4.15–4.20 V.
+
 **Sensor (TFmini Plus → board)**
 
 The sensor's UART is 3.3 V logic — wire it straight to the GPIOs, no
@@ -277,6 +289,7 @@ bench and backup sensor. Fly the LiDAR.
 | Screen upside down | SETTINGS → DISPLAY → FLIPPED. |
 | Bottom line reads USB POWER and never shows a voltage | It's on USB power — by design. On battery the line shows the measured voltage, colour-banded (green ≥3.75 V, yellow to 3.55 V, red below): a warning gauge, not a fuel gauge. |
 | Screen shows only CHARGING | It's been sitting untouched on USB for 5 minutes — the idle charging display. Press any button. |
+| Screen reads CHARGING for hours — is it overcharging? | No. The TP4054 charger terminates at 4.2 V, and CHARGING is only the idle-on-USB display — it reads the same whether the pack is half-full or full (see section 2). |
 | Picked a device in BT DEVICE, but it connects to a different one (or the picked one sits flashing, never contacted) | Firmware older than v28: the Bluetooth library paged the *last successfully connected* device's address whatever you picked — update to v28, which saves the picked device's address. On v28, also make sure the target is in pairing mode when you pick it, and re-pick it here if it was paired with a phone in between. |
 | Sketch too big / upload fails at link | Partition scheme isn't Huge APP, or the ESP32 core is 4.0.0 on a spaced Windows path. |
 

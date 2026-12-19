@@ -54,7 +54,11 @@ with a deliberate pause between the 5-foot steps.
   colour-banded (green / yellow / red), not a made-up percentage. On
   USB power it says USB POWER instead, and left untouched on USB for
   5 minutes the screen blanks to a single CHARGING until you pick it
-  up again.
+  up again. Charging itself is the board's TP4054 charger's job —
+  it terminates at 4.2 V, so leaving the unit plugged in won't
+  overcharge the pack — but the CHARGING screen is only an idle
+  display: the firmware infers it from the USB voltage and cannot
+  tell *charging* from *fully charged*.
 - **Any Bluetooth A2DP target** — earbuds or a headset (Galaxy Buds
   Pro and Bose A20 proven), or a small Bluetooth receiver plugged
   into the audio panel's aux input so callouts come through the
