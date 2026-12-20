@@ -180,8 +180,8 @@ the device name.
 
 Test the audio on the selected device, using a target to check the
 callouts at different distances. The left and right push buttons act
-as volume down and up, and the display shows the current level as
-'VOL: XX'.
+as volume down and up, and the display shows the current volume
+step (1–10, 10 is full) as 'VOL: n'.
 
 Decide how best to mount the unit on the plane. It's suggested that a
 camera mount be used, for flexibility of aiming; a strut-style camera

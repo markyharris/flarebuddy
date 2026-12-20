@@ -109,7 +109,7 @@ You need the Arduino IDE 2.x on a computer.
      Library Manager search doesn't find it.
    - **Adafruit GFX Library** and **Adafruit ST7735 and ST7789
      Library** — from Library Manager.
-5. Put `height_caller_v33.ino` and `voice_clips.h` in the **same
+5. Put `height_caller_v37.ino` and `voice_clips.h` in the **same
    sketch folder** (the folder must be named after the sketch for the
    IDE; one standing folder reused for every version keeps the IDE's
    remembered board/port/partition settings).
@@ -173,14 +173,49 @@ UPRIGHT / FLIPPED.)*
   every boot after), and the buttons swap sides to match, so VOL−
   stays on your left.
 - **LADDER** — 20 FT (the original: every foot from 20) or FULL
-  (arms at 50 ft; 40/35/30/25, then every foot from 20). Default is
-  20 FT. On the ultrasonic, FULL changes nothing above ~19 ft — the
-  sensor simply can't see that far.
+  (arms at 50 ft; 40/35/30/25, then every foot from 20). A fresh
+  unit defaults to FULL; whichever you pick is remembered. On the
+  ultrasonic, FULL changes nothing above ~19 ft — the sensor
+  simply can't see that far.
+- **TAKEOFF** — takeoff mute, ON or OFF (default ON). Parked, the
+  unit latches **GROUND** once the wheel height sits at 0.5 ft or
+  less for 2 s; the takeoff that follows stays silent through the
+  ladder — no callouts on the climb-out. Callouts re-arm above the
+  callout zone, or — touch-and-go — after a sustained 2 s descent
+  back through the ladder. The main screen shows the state between
+  the title and the height digits: **GROUND** in white, **TAKEOFF**
+  in yellow, **ARMED** in green, so a preflight glance proves
+  which mode the caller thinks it's in. OFF restores the older
+  behavior of calling the climb-out like a descent in reverse.
+- **REPEAT** — level repeat: OFF, 3 SEC, or 5 SEC (default 3 SEC).
+  Sitting level inside the callout zone — neither climbing nor
+  sinking — the unit repeats the current height at that interval
+  instead of going silent.
+- **WIFI PAGE** — a bench tool. ON starts the unit's own Wi-Fi
+  network, named **FlareBuddy**; this screen then shows the
+  password (**flare1234**) and a countdown. Join the network from
+  a phone and open **192.168.4.1** in its browser: the page shows
+  a live mirror of the main screen (refreshed about once a
+  second) and a one-line text status — mode, height, flight
+  state, Bluetooth, volume, offset, ladder, and free heap. It
+  turns itself off 5 minutes after you turn it on and is never on
+  at boot. Two things to know: turning it ON here only *starts*
+  it — the sensor and Bluetooth don't run in the settings boot,
+  so the mirror shows placeholder readings until you exit through
+  DONE; after that it mirrors the live screen (while you're still
+  in the settings screens, the text status line is the live
+  view). And Wi-Fi shares one radio with Bluetooth, so keep it
+  for the bench, not the flight line.
 - **DONE** — back to normal operation; the height screen returns and
   Bluetooth starts and connects to the saved device.
 
 Volume: in normal operation the front buttons step the callout volume
-(40/60/80/100/127) with a confirmation beep; the level is saved.
+on a 1–10 scale (10 is full) with a confirmation beep, and the main
+screen shows the step as VOL: n. The level is saved, survives power
+cycles, and is re-applied the moment Bluetooth reconnects — so it
+stays where you put it through SETTINGS visits too. (Before v34, a
+SETTINGS visit quietly brought the volume back lower.) A fresh unit
+starts at 10.
 
 ### The two sensors, honestly compared
 
@@ -232,6 +267,16 @@ bench and backup sensor. Fly the LiDAR.
 5. Range expectations: rock-solid readings to ~37 ft were measured on
    the prototype (through the lens film). The sensor is rated to
    39.4 ft; treat anything beyond as best-effort.
+6. Takeoff mute and the Wi-Fi page, quickly. Set the unit down with
+   the sensor a few inches from the bench and wait 2 s — the state
+   line under the title reads **GROUND**. Lift it: the line flips
+   to **TAKEOFF** and the climb stays silent. Bring it back down
+   slowly and hold the descent for 2 s — it re-arms (**ARMED**)
+   and the callouts resume. Then SETTINGS → WIFI PAGE → ON, exit
+   with DONE, join the **FlareBuddy** network on your phone
+   (password **flare1234**), and open **192.168.4.1** — the page
+   mirrors the screen in front of you, refreshing about once a
+   second.
 
 ## 6. Installation
 
@@ -290,7 +335,7 @@ bench and backup sensor. Fly the LiDAR.
 | Bottom line reads USB POWER and never shows a voltage | It's on USB power — by design. On battery the line shows the measured voltage, color-banded (green ≥3.75 V, yellow to 3.55 V, red below): a warning gauge, not a fuel gauge. |
 | Screen shows only CHARGING | It's been sitting untouched on USB for 5 minutes — the idle charging display. Press any button. |
 | Screen reads CHARGING for hours — is it overcharging? | No. The TP4054 charger terminates at 4.2 V, and CHARGING is only the idle-on-USB display — it reads the same whether the pack is half-full or full (see section 2). |
-| Picked a device in BT DEVICE, but it connects to a different one (or the picked one sits flashing, never contacted) | Firmware older than v28: the Bluetooth library paged the *last successfully connected* device's address whatever you picked — update to the current firmware (v33), which saves the picked device's address. On current firmware, also make sure the target is in pairing mode when you pick it, and re-pick it here if it was paired with a phone in between. |
+| Picked a device in BT DEVICE, but it connects to a different one (or the picked one sits flashing, never contacted) | Firmware older than v28: the Bluetooth library paged the *last successfully connected* device's address whatever you picked — update to the current firmware (v37), which saves the picked device's address. On current firmware, also make sure the target is in pairing mode when you pick it, and re-pick it here if it was paired with a phone in between. |
 | Sketch too big / upload fails at link | Partition scheme isn't Huge APP, or the ESP32 core is 4.0.0 on a spaced Windows path. |
 
 ## 9. Voice clips

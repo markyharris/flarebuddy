@@ -29,19 +29,31 @@ with a deliberate pause between the 5-foot steps.
     foot from 20 down.
 - **Bidirectional** — if you balloon back up, it calls the heights again
   on the way up.
+- **Takeoff mute** — parked on its gear the unit latches GROUND, so
+  the climb-out stays silent; callouts arm once you're above the
+  callout zone (or, on a touch-and-go, once you're descending
+  again). The main screen shows the state — GROUND / TAKEOFF /
+  ARMED — and the mute can be turned off in SETTINGS.
+- **Level repeat** — sitting level in the callout zone, the current
+  height repeats every few seconds (3 s by default; 5 s or off in
+  SETTINGS) instead of going silent.
 - **Spoken voice, not beeps** — real synthesized speech clips (a
   generated voice, baked into the firmware as PCM).
 - **Callout plausibility gate** — a step the airplane cannot physically
   have made (a reflection off a hand, clothing, the gear leg) is
   squelched instead of announced. If the new height holds for ¾ second
   it was real after all, and is announced once.
+- **No narration lag** — queued callouts are latest-wins: a fresher
+  height flushes anything still waiting to be spoken, and a callout
+  that waits more than 0.4 s is dropped instead of spoken late.
 - **Median-filtered sensor** readings, with a signal-strength gate on
   the LiDAR.
 - **On-device settings menu** (hold both buttons 2 s) — Bluetooth
   device, wheel offset (0.0–4.0 ft in 0.5 ft steps, or ZERO — an
   auto-zero that measures the parked sensor height itself — so
   callouts read *wheel* height, not sensor height), sensor select,
-  display flip for upside-down mounting, ladder select. Everything
+  display flip for upside-down mounting, ladder select, takeoff
+  mute, level repeat, and the Wi-Fi screen page. Everything
   persists across power cycles.
 - **Preflight audio proof** — the main screen's device line names
   the connected device in large text (SEARCHING / CONNECTED when
@@ -50,6 +62,15 @@ with a deliberate pause between the 5-foot steps.
   comes up the unit plays six double beeps: hear them and the whole
   audio path — unit, receiver, headset — is proven before you roll.
   (Volume steps answer with a single beep.)
+- **Volume that stays put** — a 1–10 scale (10 is full), stepped
+  with the front buttons in normal operation. The level you pick
+  is saved and re-applied at every Bluetooth connect, so it
+  survives SETTINGS visits and power cycles alike.
+- **Wi-Fi screen page** — a bench tool: from SETTINGS the unit
+  broadcasts its own "FlareBuddy" network; join it from a phone
+  and open 192.168.4.1 to see a live mirror of the main screen
+  plus a one-line text status. On-demand only, never on at boot,
+  and it turns itself off after 5 minutes.
 - **Battery gauge** on screen — it shows the measured voltage,
   color-banded (green / yellow / red), not a made-up percentage. On
   USB power it says USB POWER instead, and left untouched on USB for
@@ -78,13 +99,19 @@ install notes are in **[HOWTO.md](HOWTO.md)**.
 
 ## Status
 
-Installed in the AirCam at firmware **v33** (the sketch's header
-comment carries the full version history, v1–v33; the bench record
-is in [BENCH_LOG.md](BENCH_LOG.md)). The first flight (Dec 19, 2026)
+Firmware **v37** is current (the sketch's header comment carries
+the full version history, v1–v37; the bench record is in
+[BENCH_LOG.md](BENCH_LOG.md)). The first flight (Dec 19, 2026)
 exposed a Bluetooth audio failure — connected on the ground, silent
 in flight — and v29–v33 grew out of it: the connection proof beeps,
 the device-name display, and the offset auto-zero, all bench-verified
-the same day. A reflight is pending.
+the same day. The reflight (Dec 20, 2026, on v33) brought the
+callouts through — running about one clip behind at touchdown — and
+v34 answered that flight: the tightened callout queue, takeoff mute,
+level repeat, the persistent 1–10 volume, the Full Range default
+ladder, and the Wi-Fi screen page. v35–v37 were bench fixes to the
+new page's plumbing (a boot crash, then its screen image) with no
+behavior change; v37 is bench-verified.
 
 Known honest limits:
 
@@ -119,7 +146,7 @@ weekend, build one of these.
 
 ## Repository layout
 
-- `firmware/height_caller_v33.ino` — the current sketch (Arduino /
+- `firmware/height_caller_v37.ino` — the current sketch (Arduino /
   ESP32 core 3.3.x, **Huge APP** partition scheme — see the HOWTO).
   Earlier versions remain alongside it, back to
   `height_caller_v21.ino`, the version the repo first shipped.
