@@ -5,38 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FlareBuddy — Hear Your Height in the Flare</title>
 <meta name="description" content="FlareBuddy is a self-contained, clamp-on LiDAR that speaks your height over the runway into your headset over Bluetooth. Under $100 in parts. Free to build.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#edf4f8">
 <style>
   :root{
-    --bg:#0d1115; --panel:#151b21; --panel2:#1a222a; --line:#26313b;
-    --text:#eef2f4; --muted:#a7b3bc; --green:#40ff6e; --green-dim:#1d7a3c;
+    --bg:#edf4f8; --panel:#ffffff; --panel2:#e2eef6; --line:#c7d9e4;
+    --text:#17303d; --muted:#54707f; --green:#0e9f4e; --sky:#0b6fa4;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html{scroll-behavior:smooth;}
   body{background:var(--bg); color:var(--text);
        font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
        line-height:1.55;}
-  a{color:var(--green);}
+  a{color:var(--sky);}
   .wrap{max-width:1020px; margin:0 auto; padding:0 20px;}
-  header{position:sticky; top:0; background:rgba(13,17,21,.92);
+  header{position:sticky; top:0; background:rgba(255,255,255,.94);
          border-bottom:1px solid var(--line); z-index:10;}
   .nav{display:flex; align-items:center; gap:22px; padding:14px 0; flex-wrap:wrap;}
   .brand{font-weight:800; letter-spacing:.14em; font-size:18px; color:var(--text);
          text-decoration:none;}
-  .brand .dot{color:var(--green);}
+  .brand img{width:30px; height:30px; border-radius:7px; vertical-align:-8px;
+             margin-right:9px;}
   .nav nav{display:flex; gap:18px; flex-wrap:wrap; margin-left:auto;}
   .nav nav a{color:var(--muted); text-decoration:none; font-size:15px;}
   .nav nav a:hover{color:var(--text);}
-  .btn{display:inline-block; background:var(--green); color:#06130a; font-weight:700;
+  .btn{display:inline-block; background:var(--green); color:#ffffff; font-weight:700;
        padding:12px 22px; border-radius:8px; text-decoration:none; font-size:16px;}
-  .btn.ghost{background:transparent; color:var(--text); border:1px solid var(--line);}
+  .btn.ghost{background:#ffffff; color:var(--text); border:1px solid var(--line);}
   .btn.small{padding:8px 16px; font-size:14px;}
-  .hero{padding:64px 0 30px;}
-  .kicker{color:var(--green); font-weight:700; letter-spacing:.22em; font-size:13px;
+  .hero{margin-top:28px; padding:54px 34px 30px;
+        background:linear-gradient(155deg,#d6edfb 0%,#eaf5fc 58%,#ffffff 100%);
+        border:1px solid var(--line); border-radius:18px;}
+  .kicker{color:var(--sky); font-weight:700; letter-spacing:.22em; font-size:13px;
           text-transform:uppercase;}
   h1{font-size:52px; line-height:1.05; font-weight:800; margin:14px 0 18px;}
   .hero p.lede{font-size:21px; color:var(--muted); max-width:640px;}
   .hero .cta{margin:26px 0 34px; display:flex; gap:14px; flex-wrap:wrap;}
-  .hero img{width:100%; border-radius:14px; border:1px solid var(--line); display:block;}
+  .hero img{width:100%; border-radius:14px; border:1px solid var(--line);
+            display:block; box-shadow:0 6px 24px rgba(23,48,61,.14);}
   .caption{color:var(--muted); font-size:14px; margin-top:10px;}
   section{padding:52px 0 8px;}
   h2{font-size:32px; font-weight:800; margin-bottom:8px;}
@@ -49,13 +55,14 @@
   .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
          gap:16px; margin-top:26px;}
   .card{background:var(--panel); border:1px solid var(--line); border-radius:12px;
-        padding:22px;}
+        padding:22px; box-shadow:0 1px 3px rgba(23,48,61,.07);}
   .card h3{font-size:19px; margin-bottom:8px;}
   .card p{color:var(--muted); font-size:16px;}
   .photos{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
           gap:16px; margin-top:26px;}
   .photos figure{background:var(--panel); border:1px solid var(--line);
-                 border-radius:12px; overflow:hidden;}
+                 border-radius:12px; overflow:hidden;
+                 box-shadow:0 1px 3px rgba(23,48,61,.07);}
   .photos img{width:100%; display:block;}
   .photos figcaption{color:var(--muted); font-size:14px; padding:12px 14px;}
   ul.specs{list-style:none; margin-top:22px;}
@@ -73,8 +80,8 @@
   .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
          gap:16px; margin-top:26px;}
   .step{background:var(--panel); border:1px solid var(--line); border-radius:12px;
-        padding:22px;}
-  .step .n{font-size:30px; font-weight:800; color:var(--green);}
+        padding:22px; box-shadow:0 1px 3px rgba(23,48,61,.07);}
+  .step .n{font-size:30px; font-weight:800; color:var(--sky);}
   .step h3{font-size:19px; margin:6px 0 8px;}
   .step p{color:var(--muted); font-size:16px;}
   .faq{margin-top:10px;}
@@ -84,14 +91,14 @@
          color:var(--muted); font-size:15px;}
   footer p{margin-bottom:10px; max-width:760px;}
   @media (max-width:640px){ h1{font-size:38px;} .ladder{font-size:23px;}
-    .hero{padding-top:40px;} }
+    .hero{padding:40px 20px 24px;} }
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top"><span class="dot">●</span> FLAREBUDDY</a>
+    <a class="brand" href="#top"><img src="favicon.svg" alt="">FLAREBUDDY</a>
     <nav>
       <a href="#does">What it does</a>
       <a href="#photos">Photos</a>
