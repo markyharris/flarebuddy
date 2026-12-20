@@ -77,7 +77,7 @@ in the table above.)
    fitted. **Meter the polarity before the first plug-in**: these
    plugs are wired both ways by different makers, and reversed
    polarity kills the board.
-   [Example pack with the 1.25 plug](https://www.amazon.com/dp/B0F37YXH7W)
+   [Example pack with the 1.25 plug](https://www.amazon.com/dp/B0FPCWFFYB)
 
 3. **Power switch — mini rocker switch, SPST, snap-in panel mount,
    19.2 × 13 mm cutout class (KCD1) — ~$2.50.** Sits in the battery's positive
