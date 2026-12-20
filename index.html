@@ -58,6 +58,12 @@
         padding:22px; box-shadow:0 1px 3px rgba(23,48,61,.07);}
   .card h3{font-size:19px; margin-bottom:8px;}
   .card p{color:var(--muted); font-size:16px;}
+  .audio-block{background:var(--panel); border:1px solid var(--line);
+               border-radius:12px; padding:22px; margin-top:16px;
+               box-shadow:0 1px 3px rgba(23,48,61,.07);}
+  .audio-block h3{font-size:19px; margin-bottom:8px;}
+  .audio-block p{color:var(--muted); font-size:16px;}
+  .audio-block audio{width:100%; margin-top:16px;}
   .photos{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
           gap:16px; margin-top:26px;}
   .photos figure{background:var(--panel); border:1px solid var(--line);
@@ -153,6 +159,15 @@
           It runs on its own rechargeable battery and clamps to a standard
           camera strut mount.</p>
       </div>
+    </div>
+    <div class="audio-block">
+      <h3>Hear the countdown</h3>
+      <p>Press play for the actual FlareBuddy callouts — the Full Range
+        countdown from 40 feet down to 1.</p>
+      <audio controls preload="metadata" src="flarebuddy_callouts_40_to_1.mp3">
+        Your browser does not support the audio player.
+        <a href="flarebuddy_callouts_40_to_1.mp3">Open the countdown MP3</a>.
+      </audio>
     </div>
   </section>
 
